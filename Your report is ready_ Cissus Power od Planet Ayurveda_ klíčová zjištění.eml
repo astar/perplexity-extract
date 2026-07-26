@@ -1,0 +1,1073 @@
+Delivered-To: chatgptgauss@gmail.com
+Received: by 2002:a05:7000:3307:b0:6a0:a8b5:c45 with SMTP id f7csp472861mag;
+        Sat, 2 Aug 2025 12:03:06 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHrRweSHDc2RgMWQ4e5NesPAwHTfTyGQr+80jrIyENP70t+nF8uq+pLtOEyGqG8+83tQIl+
+X-Received: by 2002:ad4:5be9:0:b0:709:22f1:d657 with SMTP id 6a1803df08f44-709362dd194mr59634526d6.40.1754161386660;
+        Sat, 02 Aug 2025 12:03:06 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1754161386; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Yb3vIm+1Rt82V3Hf2dHR/+hR81M5TTIFn1gUHOcRKv7bBEzhf5UqX3kGv0jgzSs9kT
+         9POVeEHDi7dsS5qONmEvtuCyrXNXlC6UebMCAbtFFoRuIY3HPFo7d47IOOOOfp38jDrH
+         IscMhPHsIivBBZ1UuHzWUUpOqTKEgq06hNos4l2l3yh6lio+JH6+h2nErUOX74/EIm0M
+         koPq43ACsT9TDHexPqqLrNGWSNAk09VaSXF0QoQrfXBHR/Fiw9jelFTe5zVEMVgt4s55
+         x0yET0rPnC++fVFf7GTjIkIEYwkv1NXEd0yKqWHLiXTrWVc5QVkNKA5iLrVZCyq6Seg5
+         sSSA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:precedence:list-id:list-unsubscribe-post
+         :list-unsubscribe:mime-version:subject:message-id:cc:to:reply-to
+         :from:date:dkim-signature:dkim-signature;
+        bh=uBp7raLnQefeqDTzeDEoSHj9xYTFaNFLyUmybm1Hqfk=;
+        fh=TauGDFeiK9dNcOJ0UGSBNY3Wt/5lv7cF43ExLUUNnW0=;
+        b=crSeolYHu6ZeHvjzjudsvBh0lNmDk+WTbXfRJV9nUEpPKS0IZQlTUh4/v1rswhpzpY
+         X7qqalM88AyIiWWdoXTW0OGQtjjoi9tAGkx+cEmaspvCZhib4jftuaOroCe9QuyEwe37
+         KIqF9ulnWLNeFeEsbpLeF4695uF4sYW+A6RQKF6j+Mjk13z/eXgpKBtaFfalWM87yYMa
+         9yWX9BTK8UCOnUNdkUgiduZ4MOFuOdz0eOBFVs22mwDJMv5/mHvSJzkn8pT0pfbKQWAI
+         e0aIT/rzjWVRW51DG4xf006+Fou2Fhnq2573VZuzWXV7tSvtUbCDeM6ZI8iDZ8zLyLRp
+         ijZg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@mail.perplexity.ai header.s=t3l2v57o5a5xrnkpo2vkcdiepthhdkjn header.b=HGOtGu8n;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=n6U+Rna+;
+       spf=pass (google.com: domain of 010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72891e08-000000@envelope.mail.perplexity.ai designates 54.240.39.204 as permitted sender) smtp.mailfrom=010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72891e08-000000@envelope.mail.perplexity.ai;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=perplexity.ai
+Return-Path: <010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72891e08-000000@envelope.mail.perplexity.ai>
+Received: from a39-204.smtp-out.amazonses.com (a39-204.smtp-out.amazonses.com. [54.240.39.204])
+        by mx.google.com with ESMTPS id 6a1803df08f44-7077ce39448si36340756d6.413.2025.08.02.12.03.06
+        for <chatgptgauss@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 02 Aug 2025 12:03:06 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72891e08-000000@envelope.mail.perplexity.ai designates 54.240.39.204 as permitted sender) client-ip=54.240.39.204;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@mail.perplexity.ai header.s=t3l2v57o5a5xrnkpo2vkcdiepthhdkjn header.b=HGOtGu8n;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=n6U+Rna+;
+       spf=pass (google.com: domain of 010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72891e08-000000@envelope.mail.perplexity.ai designates 54.240.39.204 as permitted sender) smtp.mailfrom=010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72891e08-000000@envelope.mail.perplexity.ai;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=perplexity.ai
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=t3l2v57o5a5xrnkpo2vkcdiepthhdkjn; d=mail.perplexity.ai;
+	t=1754161386;
+	h=Date:From:Reply-To:To:Cc:Message-ID:Subject:MIME-Version:List-Unsubscribe:List-Unsubscribe-Post:List-ID:Content-Type;
+	bh=KlN8yFEf1RQD9PLiLtWZCr5Cpq5CKQ+aB451fvTuFH4=;
+	b=HGOtGu8nMYIkCphy8EjYf+qZEsVF2PcJ8p2C/yMKtWmf4sDYEte+q8fsTJnJvoxB
+	6BJiHCUKS6np13HIKfnDndgqJFmTpqeCoJ14KRvRsU3pDBgKCnZL6YG0dFbPoFPGB8M
+	LAo6p2QtEUo7UG/vjZ0GhgL3TKISAPG1gAGFRE0DkiyLQQKI4Sq89IqQQuhhjs3X1XU
+	gLZYvcty+GI9ZY0RuhRYOVufF3A5UCGgwNyAoqPiTaPCxevy4nPfRCyfOewYldlh4pF
+	e3hXO/Nkn/cRU05ixeuy28qg5g734bUgjBY4+l7AS9wFpPORwY0ckksfAOkyLO/cjX0
+	I05nVjCYmA==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1754161386;
+	h=Date:From:Reply-To:To:Cc:Message-ID:Subject:MIME-Version:List-Unsubscribe:List-Unsubscribe-Post:List-ID:Content-Type:Feedback-ID;
+	bh=KlN8yFEf1RQD9PLiLtWZCr5Cpq5CKQ+aB451fvTuFH4=;
+	b=n6U+Rna+R5HxdkO6LO3yQRUYTjGN8zHHfzxp7T2HT/GzPQJWfY+iUAdNzwEjuXjR
+	OOBE66oZrrehi79nol+P9VvG3gcCUP25xKZAI4eOvzw6oKW54fl9XchrGYJUe9PeYj9
+	cOvXKCpWEgZcXyHJqpZEI+CpxZSaPpCMBndXVeEU=
+Date: Sat, 2 Aug 2025 19:03:06 +0000
+From: Perplexity Research <team@mail.perplexity.ai>
+Reply-To: Perplexity Research <team@perplexity.ai>
+To: chatgptgauss@gmail.com
+Cc: 
+Message-ID: <010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72891e08-000000@email.amazonses.com>
+Subject: =?utf-8?B?WW91ciByZXBvcnQgaXMgcmVhZHk6IENpc3N1cyBQb3dlciBvZCBQbGFuZXQgQXl1cnZlZGE6IGtsw63EjW92w6EgemppxaF0xJtuw60=?=
+MIME-Version: 1.0
+List-Unsubscribe: <mailto:cmdumebsh47b60ix11e6k1sns+eb4c0e88325ada26847805a45379eaed2ab0aa650094f316550fcc410f8f95b9@unsubscribe.loops.so?subject=unsubscribe>,<https://app.loops.so/unsubscribe/cmdumebsh47b60ix11e6k1sns/eb4c0e88325ada26847805a45379eaed2ab0aa650094f316550fcc410f8f95b9>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-ID: "Perplexity" <general.mail.perplexity.ai>
+Precedence: Bulk
+X-Auto-Response-Suppress: All
+Content-Type: multipart/alternative; boundary=4vrjvssaoat
+Feedback-ID: ::1.us-east-1.1nRXWOT+ETvogqnAUaOa7HjKGx1p40xVES7T8DfH/Gc=:AmazonSES
+X-SES-Outgoing: 2025.08.02-54.240.39.204
+
+--4vrjvssaoat
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+
+
+https://perplexity.ai
+
+
+
+
+ 
+
+
+Cissus Power je ayurvédský doplněk stravy zaměřený na zdraví kostí a kloubů díky extraktu Hadjod.
+
+ 
+ * Účinná podpora: Studie dokazují, že Hadjod významně urychluje hojení zlomenin a regeneraci kloubů.
+
+ * Přírodní alternativa: Cissus Power nabízí rostlinné řešení pro osoby vyhýbající se syntetickým suplementům.
+
+ * Široké využití: Kromě kostí přispívá i ke snížení zánětu a napomáhá normální činnosti svalů.
+
+Take me to my full report [https://www.perplexity.ai/search/co-to-je-najdi-jak-moc-dobre-a-kmlawb48SN6mR2Hr86bFQw]
+
+ 
+ 
+ 
+Manage your subscription preferences here [https://www.perplexity.ai/account/personalize].
+
+
+
+ 
+
+© 2025 Perplexity. 115 Sansome St, Suite 900, San Francisco, CA 94104
+Unsubscribe [https://app.loops.so/unsubscribe/cmdumebsh47b60ix11e6k1sns/eb4c0e88325ada26847805a45379eaed2ab0aa650094f316550fcc410f8f95b9] | Privacy Policy [https://www.perplexity.ai/hub/legal/privacy-policy] | Terms and
+conditions [https://www.perplexity.ai/hub/legal/terms-of-service]
+
+
+https://x.com/perplexity_ai
+
+https://www.linkedin.com/company/perplexity-ai/
+
+https://www.instagram.com/perplexity.ai/
+
+https://www.youtube.com/@perplexity-ai
+
+https://discord.com/invite/perplexity-ai
+
+https://apps.apple.com/us/app/perplexity-ask-anything/id1668000334
+
+https://play.google.com/store/apps/details?id=ai.perplexity.app.android
+
+ 
+
+
+
+--4vrjvssaoat
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html lang=3D"en" dir=3D"auto" xmlns=3D"http://www.w3.org/1999/xhtml" xmlns=
+:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:o=
+ffice:office" style=3D"background-color: #ffffff;">
+  <head>
+    <title>Your report is ready: Cissus Power od Planet Ayurveda: kl=C3=AD=
+=C4=8Dov=C3=A1 zji=C5=A1t=C4=9Bn=C3=AD</title>
+    <!--[if !mso]><!-->
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+    <!--<![endif]-->
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1">
+    <style type=3D"text/css">
+      #outlook a { padding:0; }
+      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size=
+-adjust:100%; }
+      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-r=
+space:0pt; }
+      img { border:0;height:auto;line-height:100%; outline:none;text-decora=
+tion:none;-ms-interpolation-mode:bicubic; }
+      p { display:block;margin:13px 0; }
+    </style>
+    <!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]-->
+    <!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]-->
+   =20
+      <!--[if !mso]><!-->
+        <link href=3D"https://fonts.googleapis.com/css?family=3DArial:400,6=
+00" rel=3D"stylesheet" type=3D"text/css">
+        <style type=3D"text/css">
+          @import url(https://fonts.googleapis.com/css?family=3DArial:400,6=
+00);
+        </style>
+      <!--<![endif]-->
+
+   =20
+   =20
+    <style type=3D"text/css">
+      @media only screen and (min-width:480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+      }
+    </style>
+    <style media=3D"screen and (min-width:480px)">
+      .moz-text-html .mj-column-per-100 { width:100% !important; max-width:=
+ 100%; }
+    </style>
+   =20
+   =20
+ =20
+   =20
+    <style type=3D"text/css">
+
+    @media only screen and (max-width:479px) {
+      table.mj-full-width-mobile { width: 100% !important; }
+      td.mj-full-width-mobile { width: auto !important; }
+    }
+ =20
+    </style>
+    =20
+    <style type=3D"text/css">
+.wfix {
+          max-width: 600px !important;
+        }
+       =20
+        @media(max-width: 480px) {
+          .body-image-mobile-width-210 td { width: 210px !important; }
+          .body-image td  { max-width: 100% !important; }
+          .body-image img  { box-sizing: border-box; }
+          .social-icon-mobile-spacer {
+            display: inline-block !important;
+          }
+        }
+    </style>
+    <style>
+          .wrapper {
+            padding: 0 12px;
+          }
+
+          /* Superhuman selector */
+          .ShadowHTML .wrapper {
+            padding: 0 !important;
+          }
+        =20
+        =20
+        =20
+        =20
+        =20
+      .isMarketing { background-color: #ffffff !important; }
+      .isMarketing .styled-primary-column { background-color: #ffffff !impo=
+rtant; border-radius: 4px; }
+   =20
+        =20
+         [class~=3D"x_social-icon-dark-mode"] { display: none !important; m=
+so-hide:all;  width: 0px !important; padding: 0px !important; }
+
+          /* Gmail selectors */
+          u + .body .wrapper {
+            padding: 0 !important;
+          }
+          div > u + .body .wrapper {
+            padding: 0 !important;
+          }
+         =20
+    a { text-decoration: none; color: #091717; }
+   =20
+ =20
+         =20
+         =20
+          .link-unsubscribe { color: #9ca3af !important; }
+          </style>
+<meta name=3D"color-scheme" content=3D"light">
+          <meta name=3D"supported-color-schemes" content=3D"light">
+  </head>
+  <body class=3D"body" style=3D"word-spacing:normal;background-color:#fffff=
+f;">
+   =20
+   =20
+      <div class=3D"email-body" style=3D"background-color:#ffffff;" lang=3D=
+"en" dir=3D"auto">
+        <img alt=3D"" src=3D"http://c.vialoops.com/CI0/010001986c2a92b4-db5=
+c5dcc-c3de-4f75-b8d6-020f72891e08-000000/FlCaM_-I24s3H8EpBJRrHo8bFEMvh4yS8u=
+8af-eSSGY=3D416" style=3D"display: none; width: 1px; height: 1px;">
+<!--[if mso]><style type=3D"text/css"> a { text-decoration: underline !impo=
+rtant; } .button a { text-decoration: none !important; } .outlook-list-fix =
+{ margin-left:4px !important; } .outlook-break-full-link { word-break: brea=
+k-all !important; } .outlook-hide-social-icon { display: none !important; m=
+so-hide:all; width: 0px !important; padding: 0px !important; } .outlook-hid=
+e-social-icon * { display: none !important; mso-hide:all; width: 0px !impor=
+tant; padding: 0px !important; } .outlook-hide-social-icon table { display:=
+ none !important; mso-hide:all; width: 0px !important; padding: 0px !import=
+ant; } .outlook-hide-social-icon tbody { display: none !important; mso-hide=
+:all; width: 0px !important; padding: 0px !important; } .outlook-hide-socia=
+l-icon tr { display: none !important; mso-hide:all; width: 0px !important; =
+padding: 0px !important; } .outlook-hide-social-icon td { display: none !im=
+portant; mso-hide:all; width: 0px !important; padding: 0px !important; } .o=
+utlook-hide-social-icon img { display: none !important; mso-hide:all; width=
+: 0px !important; padding: 0px !important; } .outlook-hide-social-icon a { =
+display: none !important; mso-hide:all; width: 0px !important; padding: 0px=
+ !important; }
+</style><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"wfix-outlook gmail-no-padding-outlook wrapper-outlook" role=
+=3D"presentation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"li=
+ne-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+   =20
+     =20
+      <div class=3D"wfix gmail-no-padding wrapper" style=3D"margin:0px auto=
+;max-width:600px;">
+       =20
+        <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"width:100%;">
+          <tbody>
+            <tr>
+              <td style=3D"direction:ltr;font-size:0px;padding:20px 0;paddi=
+ng-top:0;text-align:center;">
+                <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"wfix-outlook" width=
+=3D"600px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"wfix-outlook" role=3D"presentation" style=3D"width:600px=
+;" width=3D"600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-h=
+eight-rule:exactly;"><![endif]-->
+   =20
+     =20
+      <div class=3D"wfix" style=3D"margin:0px auto;max-width:600px;">
+       =20
+        <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"width:100%;">
+          <tbody>
+            <tr>
+              <td style=3D"direction:ltr;font-size:0px;padding:20px 0;paddi=
+ng-bottom:6px;padding-left:20px;padding-right:20px;padding-top:6px;text-ali=
+gn:center;">
+                <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"center" class=3D"wfix=
+-outlook rounded-corners-outlook styled-primary-column-outlook" style=3D"ve=
+rtical-align:top;width:560px;" ><![endif]-->
+           =20
+      <div class=3D"mj-column-per-100 mj-outlook-group-fix wfix rounded-cor=
+ners styled-primary-column" style=3D"font-size:0px;text-align:left;directio=
+n:ltr;display:inline-block;vertical-align:top;width:100%;">
+       =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" width=3D"100%" style=3D"border-collapse: separate;">
+        <tbody>
+          <tr>
+            <td style=3D"background-color:#ffffff;border-radius:4px;vertica=
+l-align:top;padding-top:12px;padding-right:0px;padding-bottom:12px;padding-=
+left:0px;">
+             =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" style width=3D"100%">
+        <tbody>
+         =20
+              <tr>
+                <td align=3D"left" class=3D"body-image body-image-mobile-wi=
+dth-210" style=3D"font-size:0px;padding:10px 25px;padding-top:14px;padding-=
+right:0px;padding-bottom:2px;padding-left:0px;word-break:break-word;">
+                 =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" style=3D"border-collapse:collapse;border-spacing:0px;">
+        <tbody>
+          <tr>
+            <td style=3D"width:210px;">
+             =20
+        <a href=3D"https://c.vialoops.com/CL0/https:%2F%2Fperplexity.ai/1/0=
+10001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72891e08-000000/K1SQqs2f2qc-UZs=
+1c3qHgLpVMNQx3sQos6cYNNriccE=3D416" target=3D"_blank" style=3D"text-decorat=
+ion: none; color: #091717;">
+         =20
+      <img alt src=3D"https://d3b9kr64nievew.cloudfront.net/cm936hw190plvpi=
+fl21fnejyk/cmd6cgvcl069uy50h0tanl5y8.png" style=3D"border:0;border-radius:0=
+px;display:block;outline:none;text-decoration:none;height:auto;width:100%;f=
+ont-size:13px;" width=3D"210" height=3D"auto">
+   =20
+        </a>
+     =20
+            </td>
+          </tr>
+        </tbody>
+      </table>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"center" class=3D"divider" style=3D"font-size:0=
+px;padding:10px 25px;padding-top:4px;padding-right:0px;padding-bottom:0px;p=
+adding-left:0px;word-break:break-word;">
+                 =20
+      <p style=3D"border-top:solid 1px #20808D;font-size:1px;margin:0px aut=
+o;width:100%;">
+      </p>
+     =20
+      <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" style=3D"border-top:solid 1px #20808D;font-size:1px;m=
+argin:0px auto;width:560px;" role=3D"presentation" width=3D"560px" ><tr><td=
+ style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]-->
+   =20
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+24px;letter-spacing:-0.3px;line-height:31px !important;text-align:left;colo=
+r:#091717;"><h1 class=3D"dark-force" style=3D"padding: 0; margin: 0; font-w=
+eight: 500; color: #091717; font-size: 24px; line-height: 31px !important; =
+font-size: 24px !important;"><span>&nbsp;</span></h1></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+22px;letter-spacing:-0.3px;line-height:29px !important;text-align:left;colo=
+r:#091717;"><h1 class=3D"dark-force" style=3D"padding: 0; margin: 0; font-w=
+eight: 500; color: #091717; font-size: 22px; line-height: 29px !important; =
+font-size: 22px !important;"><span style=3D"color: #8D9191; line-height: 29=
+px !important; font-size: 22px; font-size: 22px !important; white-space: pr=
+e-wrap;">Cissus Power je ayurv=C3=A9dsk=C3=BD dopln=C4=9Bk stravy zam=C4=9B=
+=C5=99en=C3=BD na zdrav=C3=AD kost=C3=AD a kloub=C5=AF d=C3=ADky extraktu H=
+adjod.</span><span style=3D"font-weight: 600; color: #8D9191; font-size: 22=
+px; white-space: pre-wrap; line-height: 29px !important; font-size: 22px !i=
+mportant;" class=3D"bold"> </span></h1></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:12px=
+;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+18px;letter-spacing:-0.3px;line-height:23px !important;text-align:left;colo=
+r:#091717;"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:0;padding-top:0px;padding-right:0px;padding-left:6px;word-break=
+:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+14.4px;letter-spacing:-0.3px;line-height:23.04px;text-align:left;color:#091=
+717;"><mj-raw>
+  <ul style=3D"list-style-type: disc; text-align: left; padding: 0; margin:=
+ 0px 0px 14px 26px;">
+    <li value=3D"1" class=3D"outlook-list-fix" style=3D"line-height: 23px !=
+important; font-size: 18px; font-size: 18px !important; margin: 0;">
+    <span style=3D"line-height: 23px !important; font-size: 18px; font-size=
+: 18px !important; white-space: pre-wrap;"><b>=C3=9A=C4=8Dinn=C3=A1 podpora=
+</b>: Studie dokazuj=C3=AD, =C5=BEe Hadjod v=C3=BDznamn=C4=9B urychluje hoj=
+en=C3=AD zlomenin a regeneraci kloub=C5=AF.</span>
+    </li>
+  </ul>
+  </mj-raw></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:0;padding-top:0px;padding-right:0px;padding-left:6px;word-break=
+:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+14.4px;letter-spacing:-0.3px;line-height:23.04px;text-align:left;color:#091=
+717;"><mj-raw>
+  <ul style=3D"list-style-type: disc; text-align: left; padding: 0; margin:=
+ 0px 0px 14px 26px;">
+    <li value=3D"2" class=3D"outlook-list-fix" style=3D"line-height: 23px !=
+important; font-size: 18px; font-size: 18px !important; margin: 0;">
+    <span style=3D"line-height: 23px !important; font-size: 18px; font-size=
+: 18px !important; white-space: pre-wrap;"><b>P=C5=99=C3=ADrodn=C3=AD alter=
+nativa</b>: Cissus Power nab=C3=ADz=C3=AD rostlinn=C3=A9 =C5=99e=C5=A1en=C3=
+=AD pro osoby vyh=C3=BDbaj=C3=ADc=C3=AD se syntetick=C3=BDm suplement=C5=AF=
+m.</span>
+    </li>
+  </ul>
+  </mj-raw></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:0;padding-top:0px;padding-right:0px;padding-left:6px;word-break=
+:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+14.4px;letter-spacing:-0.3px;line-height:23.04px;text-align:left;color:#091=
+717;"><mj-raw>
+  <ul style=3D"list-style-type: disc; text-align: left; padding: 0; margin:=
+ 0px 0px 4px 26px;">
+    <li value=3D"3" class=3D"outlook-list-fix" style=3D"line-height: 23px !=
+important; font-size: 18px; font-size: 18px !important; margin: 0;">
+    <span style=3D"line-height: 23px !important; font-size: 18px; font-size=
+: 18px !important; white-space: pre-wrap;"><b>=C5=A0irok=C3=A9 vyu=C5=BEit=
+=C3=AD</b>: Krom=C4=9B kost=C3=AD p=C5=99isp=C3=ADv=C3=A1 i ke sn=C3=AD=C5=
+=BEen=C3=AD z=C3=A1n=C4=9Btu a napom=C3=A1h=C3=A1 norm=C3=A1ln=C3=AD =C4=8D=
+innosti sval=C5=AF.</span>
+    </li>
+  </ul>
+  </mj-raw></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"button no-track sh-button" styl=
+e=3D"font-size:0px;padding:10px 25px;padding-top:40px;padding-right:0px;pad=
+ding-bottom:4px;padding-left:0px;word-break:break-word;">
+                 =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" style=3D"border-collapse:separate;line-height:100%;">
+        <tbody>
+          <tr>
+            <td align=3D"center" bgcolor=3D"#20808D" role=3D"presentation" =
+style=3D"border:none;border-radius:4px;cursor:auto;mso-padding-alt:12px=20
+  16px;background:#20808D;" valign=3D"middle">
+              <a href=3D"https://www.perplexity.ai/search/co-to-je-najdi-ja=
+k-moc-dobre-a-kmlawb48SN6mR2Hr86bFQw" style=3D"display: inline-block; backg=
+round: #20808D; color: #ffffff; font-family: Arial, ui-sans-serif, sans-ser=
+if; font-weight: normal; letter-spacing: -0.3px; margin: 0; text-decoration=
+: none; text-transform: none; padding: 12px=20
+  16px; mso-padding-alt: 0px; border-radius: 4px; font-size: 17px !importan=
+t; line-height: 17px !important;" target=3D"_blank" class=3D"sh-preserve-co=
+lor">
+                Take me to my full report
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+18px;letter-spacing:-0.3px;line-height:23px !important;text-align:left;colo=
+r:#091717;"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+18px;letter-spacing:-0.3px;line-height:23px !important;text-align:left;colo=
+r:#091717;"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+18px;letter-spacing:-0.3px;line-height:23px !important;text-align:left;colo=
+r:#091717;"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"center" class=3D"dark-force" style=3D"font-siz=
+e:0px;padding:10px 25px;padding-top:0px;padding-right:20px;padding-bottom:0=
+px;padding-left:20px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+13px;letter-spacing:-0.3px;line-height:17px !important;text-align:center;co=
+lor:#091717;"><span style=3D"line-height: 17px !important; font-size: 13px;=
+ font-size: 13px !important; white-space: pre-wrap;">Manage your subscripti=
+on preferences </span><a target=3D"_blank" rel=3D"noopener noreferrer" clas=
+s=3D"body-link dark-force" href=3D"https://c.vialoops.com/CL0/https:%2F%2Fw=
+ww.perplexity.ai%2Faccount%2Fpersonalize/1/010001986c2a92b4-db5c5dcc-c3de-4=
+f75-b8d6-020f72891e08-000000/-lwLjNTZhEUnuhO4BkrVcDV0XeCZL-xbQW9mRO_sNEM=3D=
+416" style=3D"text-decoration: none; color: #091717;"><span style=3D"font-s=
+ize: 13px; white-space: pre-wrap; text-decoration: underline !important; li=
+ne-height: 17px !important; font-size: 13px !important;" class=3D"underline=
+">here</span></a><span style=3D"line-height: 17px !important; font-size: 13=
+px; font-size: 13px !important; white-space: pre-wrap;">.</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"center" class=3D"divider" style=3D"font-size:0=
+px;padding:10px 25px;padding-top:10px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <p style=3D"border-top:solid 1px #cfcfcf;font-size:1px;margin:0px aut=
+o;width:50%;">
+      </p>
+     =20
+      <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" style=3D"border-top:solid 1px #cfcfcf;font-size:1px;m=
+argin:0px auto;width:280px;" role=3D"presentation" width=3D"280px" ><tr><td=
+ style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]-->
+   =20
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+18px;letter-spacing:-0.3px;line-height:23px !important;text-align:left;colo=
+r:#091717;"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+        </tbody>
+      </table>
+   =20
+            </td>
+          </tr>
+        </tbody>
+      </table>
+   =20
+      </div>
+   =20
+          <!--[if mso | IE]></td></tr></table><![endif]-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+       =20
+      </div>
+   =20
+     =20
+      <!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" widt=
+h=3D"600px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" width=3D=
+"600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:=
+exactly;"><![endif]-->
+   =20
+     =20
+      <div style=3D"margin:0px auto;max-width:600px;">
+       =20
+        <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"width:100%;">
+          <tbody>
+            <tr>
+              <td style=3D"direction:ltr;font-size:0px;padding:20px 0;paddi=
+ng-top:0;text-align:center;">
+                <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-a=
+lign:top;width:600px;" ><![endif]-->
+           =20
+      <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-s=
+ize:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:t=
+op;width:100%;">
+       =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" width=3D"100%">
+        <tbody>
+          <tr>
+            <td style=3D"vertical-align:top;padding-top:0;">
+             =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" style width=3D"100%">
+        <tbody>
+         =20
+              <tr>
+                <td align=3D"center" class=3D"dark-force" style=3D"font-siz=
+e:0px;padding:10px 25px;padding-top:20px;padding-right:40px;padding-bottom:=
+0px;padding-left:40px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+12px;letter-spacing:-0.3px;line-height:18px !important;text-align:center;co=
+lor:#091717;"><span style=3D"color: #8C8C8C; line-height: 18px !important; =
+font-size: 12px; font-size: 12px !important; white-space: pre-wrap;">=C2=A9=
+ 2025 Perplexity. 115 Sansome St, Suite 900, San Francisco, CA 94104</span>=
+<br><a target=3D"_blank" rel=3D"noopener noreferrer" class=3D"body-link" hr=
+ef=3D"https://c.vialoops.com/CL0/https:%2F%2Fapp.loops.so%2Funsubscribe%2Fc=
+mdumebsh47b60ix11e6k1sns%2Feb4c0e88325ada26847805a45379eaed2ab0aa650094f316=
+550fcc410f8f95b9/1/010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72891e08-00=
+0000/sd0AL4UKkKIXf_Eicx-rFT8R0Ve_DQA2qJk0f1v7S2I=3D416" style=3D"text-decor=
+ation: none; color: #091717;"><span style=3D"color: #8C8C8C; font-size: 12p=
+x; white-space: pre-wrap; text-decoration: underline !important; line-heigh=
+t: 18px !important; font-size: 12px !important;" class=3D"underline">Unsubs=
+cribe</span></a><span style=3D"color: #8C8C8C; line-height: 18px !important=
+; font-size: 12px; font-size: 12px !important; white-space: pre-wrap;"> | <=
+/span><a target=3D"_blank" rel=3D"noopener noreferrer" class=3D"body-link" =
+href=3D"https://c.vialoops.com/CL0/https:%2F%2Fwww.perplexity.ai%2Fhub%2Fle=
+gal%2Fprivacy-policy/1/010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72891e0=
+8-000000/R8sb9f0vnHVlm_q_nTaZe5BAWnJTnfp0L99CA39tkV4=3D416" style=3D"text-d=
+ecoration: none; color: #091717;"><span style=3D"color: #8C8C8C; font-size:=
+ 12px; white-space: pre-wrap; text-decoration: underline !important; line-h=
+eight: 18px !important; font-size: 12px !important;" class=3D"underline">Pr=
+ivacy Policy</span></a><span style=3D"color: #8C8C8C; line-height: 18px !im=
+portant; font-size: 12px; font-size: 12px !important; white-space: pre-wrap=
+;"> | </span><a target=3D"_blank" rel=3D"noopener noreferrer" class=3D"body=
+-link" href=3D"https://c.vialoops.com/CL0/https:%2F%2Fwww.perplexity.ai%2Fh=
+ub%2Flegal%2Fterms-of-service/1/010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-02=
+0f72891e08-000000/Ssxx09XUDTdURd3FsYSWA3BfQjlXysdRegLkYXxLl6U=3D416" style=
+=3D"text-decoration: none; color: #091717;"><span style=3D"color: #8C8C8C; =
+font-size: 12px; white-space: pre-wrap; text-decoration: underline !importa=
+nt; line-height: 18px !important; font-size: 12px !important;" class=3D"und=
+erline">Terms and conditions</span></a><br></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"center" class=3D"social-icons sh-preserve-font=
+-size" style=3D"font-size:0px;padding:10px 25px;padding-top:12px;padding-ri=
+ght:0px;padding-bottom:12px;padding-left:0px;word-break:break-word;">
+                 =20
+     =20
+     <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0" role=3D"presentation" ><tr><td><![endif]-->
+              <table align=3D"center" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" style=3D"float:none;display:inline-table;=
+">
+                <tbody>
+                 =20
+      <tr class=3D"social-icon" style=3D"display: block;">
+        <td style=3D"padding:0px;padding-top:0;padding-right:10px;vertical-=
+align:middle;">
+          <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"p=
+resentation" style=3D"border-radius:3px;width:26px;">
+            <tbody>
+              <tr>
+                <td style=3D"font-size:0;height:26px;vertical-align:middle;=
+width:26px;">
+                  <a href=3D"https://c.vialoops.com/CL0/https:%2F%2Fx.com%2=
+Fperplexity_ai/1/010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72891e08-0000=
+00/T275wA2MVTaEE_vYrpjPNAF4grtNy8-lI93pjkgF78o=3D416" target=3D"_blank" sty=
+le=3D"text-decoration: none; color: #091717;">
+                    <img alt height=3D"26" src=3D"https://d3b9kr64nievew.cl=
+oudfront.net/social-icons/808080/faXTwitter.png" style=3D"border-radius:3px=
+;display:block;" width=3D"26">
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+       =20
+      </tr>
+   =20
+                </tbody>
+              </table>
+            <!--[if mso | IE]></td><td><![endif]-->
+              <table align=3D"center" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" style=3D"float:none;display:inline-table;=
+">
+                <tbody>
+                 =20
+      <tr class=3D"social-icon" style=3D"display: block;">
+        <td style=3D"padding:0px;padding-top:0;padding-right:10px;vertical-=
+align:middle;">
+          <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"p=
+resentation" style=3D"border-radius:3px;width:26px;">
+            <tbody>
+              <tr>
+                <td style=3D"font-size:0;height:26px;vertical-align:middle;=
+width:26px;">
+                  <a href=3D"https://c.vialoops.com/CL0/https:%2F%2Fwww.lin=
+kedin.com%2Fcompany%2Fperplexity-ai%2F/1/010001986c2a92b4-db5c5dcc-c3de-4f7=
+5-b8d6-020f72891e08-000000/sK0XuSHl-cy5MJ4hngo2eaCYpK_tiAdJZ171mapYlqQ=3D41=
+6" target=3D"_blank" style=3D"text-decoration: none; color: #091717;">
+                    <img alt height=3D"26" src=3D"https://d3b9kr64nievew.cl=
+oudfront.net/social-icons/808080/faLinkedinIn.png" style=3D"border-radius:3=
+px;display:block;" width=3D"26">
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+       =20
+      </tr>
+   =20
+                </tbody>
+              </table>
+            <!--[if mso | IE]></td><td><![endif]-->
+              <table align=3D"center" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" style=3D"float:none;display:inline-table;=
+">
+                <tbody>
+                 =20
+      <tr class=3D"social-icon" style=3D"display: block;">
+        <td style=3D"padding:0px;padding-top:0;padding-right:10px;vertical-=
+align:middle;">
+          <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"p=
+resentation" style=3D"border-radius:3px;width:26px;">
+            <tbody>
+              <tr>
+                <td style=3D"font-size:0;height:26px;vertical-align:middle;=
+width:26px;">
+                  <a href=3D"https://c.vialoops.com/CL0/https:%2F%2Fwww.ins=
+tagram.com%2Fperplexity.ai%2F/1/010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-02=
+0f72891e08-000000/5OkcLMBbB6XrQD1w_lF_b3sjG4RGkCNm7M5_faFGeAA=3D416" target=
+=3D"_blank" style=3D"text-decoration: none; color: #091717;">
+                    <img alt height=3D"26" src=3D"https://d3b9kr64nievew.cl=
+oudfront.net/social-icons/808080/faInstagram.png" style=3D"border-radius:3p=
+x;display:block;" width=3D"26">
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+       =20
+      </tr>
+   =20
+                </tbody>
+              </table>
+            <!--[if mso | IE]></td><td><![endif]-->
+              <table align=3D"center" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" style=3D"float:none;display:inline-table;=
+">
+                <tbody>
+                 =20
+      <tr class=3D"social-icon" style=3D"display: block;">
+        <td style=3D"padding:0px;padding-top:0;padding-right:10px;vertical-=
+align:middle;">
+          <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"p=
+resentation" style=3D"border-radius:3px;width:26px;">
+            <tbody>
+              <tr>
+                <td style=3D"font-size:0;height:26px;vertical-align:middle;=
+width:26px;">
+                  <a href=3D"https://c.vialoops.com/CL0/https:%2F%2Fwww.you=
+tube.com%2F@perplexity-ai/1/010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72=
+891e08-000000/GWd0M6BcZRO9FBqEDVWG5B4Ojo_XPd33qScgdiOoEzY=3D416" target=3D"=
+_blank" style=3D"text-decoration: none; color: #091717;">
+                    <img alt height=3D"26" src=3D"https://d3b9kr64nievew.cl=
+oudfront.net/social-icons/808080/faYoutube.png" style=3D"border-radius:3px;=
+display:block;" width=3D"26">
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+       =20
+      </tr>
+   =20
+                </tbody>
+              </table>
+            <!--[if mso | IE]></td><td><![endif]-->
+              <table align=3D"center" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" style=3D"float:none;display:inline-table;=
+">
+                <tbody>
+                 =20
+      <tr class=3D"social-icon" style=3D"display: block;">
+        <td style=3D"padding:0px;padding-top:0;padding-right:10px;vertical-=
+align:middle;">
+          <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"p=
+resentation" style=3D"border-radius:3px;width:26px;">
+            <tbody>
+              <tr>
+                <td style=3D"font-size:0;height:26px;vertical-align:middle;=
+width:26px;">
+                  <a href=3D"https://c.vialoops.com/CL0/https:%2F%2Fdiscord=
+.com%2Finvite%2Fperplexity-ai/1/010001986c2a92b4-db5c5dcc-c3de-4f75-b8d6-02=
+0f72891e08-000000/Zx8vld_2HbkOOJW6SNwOcXL1MBK-zHtqNotGiiXkXws=3D416" target=
+=3D"_blank" style=3D"text-decoration: none; color: #091717;">
+                    <img alt height=3D"26" src=3D"https://d3b9kr64nievew.cl=
+oudfront.net/social-icons/808080/faDiscord.png" style=3D"border-radius:3px;=
+display:block;" width=3D"26">
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+       =20
+      </tr>
+   =20
+                </tbody>
+              </table>
+            <!--[if mso | IE]></td><td><![endif]-->
+              <table align=3D"center" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" style=3D"float:none;display:inline-table;=
+">
+                <tbody>
+                 =20
+      <tr class=3D"social-icon" style=3D"display: block;">
+        <td style=3D"padding:0px;padding-top:0;padding-right:10px;vertical-=
+align:middle;">
+          <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"p=
+resentation" style=3D"border-radius:3px;width:26px;">
+            <tbody>
+              <tr>
+                <td style=3D"font-size:0;height:26px;vertical-align:middle;=
+width:26px;">
+                  <a href=3D"https://c.vialoops.com/CL0/https:%2F%2Fapps.ap=
+ple.com%2Fus%2Fapp%2Fperplexity-ask-anything%2Fid1668000334/1/010001986c2a9=
+2b4-db5c5dcc-c3de-4f75-b8d6-020f72891e08-000000/LQkkHWFh-1CC2HyxamSCVs8gzG7=
+mYEKgkA9HJViFDws=3D416" target=3D"_blank" style=3D"text-decoration: none; c=
+olor: #091717;">
+                    <img alt height=3D"26" src=3D"https://d3b9kr64nievew.cl=
+oudfront.net/social-icons/808080/faAppStore.png" style=3D"border-radius:3px=
+;display:block;" width=3D"26">
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+       =20
+      </tr>
+   =20
+                </tbody>
+              </table>
+            <!--[if mso | IE]></td><td><![endif]-->
+              <table align=3D"center" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" style=3D"float:none;display:inline-table;=
+">
+                <tbody>
+                 =20
+      <tr class=3D"social-icon" style=3D"display: block;">
+        <td style=3D"padding:0px;padding-top:0;padding-right:0px;vertical-a=
+lign:middle;">
+          <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"p=
+resentation" style=3D"border-radius:3px;width:26px;">
+            <tbody>
+              <tr>
+                <td style=3D"font-size:0;height:26px;vertical-align:middle;=
+width:26px;">
+                  <a href=3D"https://c.vialoops.com/CL0/https:%2F%2Fplay.go=
+ogle.com%2Fstore%2Fapps%2Fdetails%3Fid=3Dai.perplexity.app.android/1/010001=
+986c2a92b4-db5c5dcc-c3de-4f75-b8d6-020f72891e08-000000/bJsdN-7a54Uk9kJ3RB3R=
+EGGbsc5fwBFttnv5kqG_l4s=3D416" target=3D"_blank" style=3D"text-decoration: =
+none; color: #091717;">
+                    <img alt height=3D"26" src=3D"https://d3b9kr64nievew.cl=
+oudfront.net/social-icons/808080/faAndroid.png" style=3D"border-radius:3px;=
+display:block;" width=3D"26">
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+       =20
+      </tr>
+   =20
+                </tbody>
+              </table>
+            <!--[if mso | IE]></td></tr></table><![endif]-->
+   =20
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:Arial, ui-sans-serif, sans-serif;font-size:=
+14px;letter-spacing:-0.3px;line-height:21px !important;text-align:left;colo=
+r:#091717;"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+        </tbody>
+      </table>
+   =20
+            </td>
+          </tr>
+        </tbody>
+      </table>
+   =20
+      </div>
+   =20
+          <!--[if mso | IE]></td></tr></table><![endif]-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+       =20
+      </div>
+   =20
+     =20
+      <!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" widt=
+h=3D"600px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" width=3D=
+"600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:=
+exactly;"><![endif]-->
+   =20
+     =20
+      <div style=3D"margin:0px auto;max-width:600px;">
+       =20
+        <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"width:100%;">
+          <tbody>
+            <tr>
+              <td style=3D"direction:ltr;font-size:0px;padding:20px 0;paddi=
+ng-top:0;text-align:center;">
+                <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-a=
+lign:top;width:600px;" ><![endif]-->
+           =20
+      <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-s=
+ize:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:t=
+op;width:100%;">
+       =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" width=3D"100%">
+        <tbody>
+          <tr>
+            <td style=3D"vertical-align:top;padding-top:0;">
+             =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" style width=3D"100%">
+        <tbody>
+         =20
+        </tbody>
+      </table>
+   =20
+            </td>
+          </tr>
+        </tbody>
+      </table>
+   =20
+      </div>
+   =20
+          <!--[if mso | IE]></td></tr></table><![endif]-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+       =20
+      </div>
+   =20
+     =20
+      <!--[if mso | IE]></td></tr></table></td></tr></table><![endif]-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+       =20
+      </div>
+   =20
+     =20
+      <!--[if mso | IE]></td></tr></table><![endif]-->
+   =20
+   =20
+      </div>
+   =20
+  </body>
+</html>
+ =20
+
+--4vrjvssaoat--
